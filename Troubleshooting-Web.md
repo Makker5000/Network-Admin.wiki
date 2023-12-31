@@ -27,10 +27,9 @@
 - Cette commande permet de créer un répertoire.
 
 ## Collecte des symptômes
-* Pour commencer le serveur Apache ne voulait même pas démarrer, j'ai alors découvert après avoir reçu l'erreur suivante :
+* Pour commencer le serveur Apache ne voulait même pas démarrer, j'ai alors découvert après avoir reçu l'erreur suivante : 
 
 ![Erreur lors du démarrage du serveur Apache, le module mpm_prefork n'est pas activé](https://github.com/Makker5000/Network-Admin/assets/115705028/b3b3ae6e-8bf0-4f80-b0e8-36b424c00b97)
-
 que plusieurs modules nécessaire au fonctionnement du serveur Apache n'étaient pas activés.
 
 
@@ -39,10 +38,10 @@ que plusieurs modules nécessaire au fonctionnement du serveur Apache n'étaient
 ![Capture d’écran de 2023-12-31 02-56-01](https://github.com/Makker5000/Network-Admin/assets/115705028/730a469a-0563-4f88-98f6-2cc7543c57c6)
 
 
-* J'ai dés lors fait une analyse Wireshark également et j'ai remarqué que dans l'échange TCP le serveur faisait une demande de reset au client et l'échange se terminait là.
+* J'ai dés lors fait une analyse Wireshark également et j'ai remarqué que dans l'échange TCP le serveur faisait une demande de reset au client et l'échange se terminait là : 
 
 ![Capture d’écran de 2023-12-31 02-53-12](https://github.com/Makker5000/Network-Admin/assets/115705028/249ef7ce-b2a3-4654-94e3-5a34c6e8cc5f)
-* La demande de reset dans ce cas-ci est dû au refus à cause du port concerné fermé.
+La demande de reset dans ce cas-ci est dû au refus à cause du port concerné fermé.
 
 
 * J'ai donc fait une vérification du port qui était à l'écoute avec la commande `netstat -nltpu` et j'ai vu ceci : 
