@@ -60,7 +60,9 @@
 
 ## Proposition de résolution
 1. J'ai donc résolu ce premier problème en créant le répertoire nécessaire aux modules activés qui est `mods-enabled` dans le chemin `/etc/apache2`
-```mkdir mods-enabled```
+```
+mkdir mods-enabled
+```
 Et puis j'ai activés les 3 modules nécessaires 
 ```
 a2enmod mpm_prefork
@@ -89,17 +91,54 @@ mkdir www
 Le problème du serveur Apache non démarré a été résolu en activant les modules nécessaires, en modifiant le port d'écoute d'http et en activant les sites par défaut (en plus de vérifier la présence du fichier de log d'erreurs du virtualhost).
 
 # Situation 2
-## Rapport de Dépannage - Problème d'accès a la page Web
+## Rapport de Dépannage - Problème d'accès à la page Web
 ## Outils / commandes
 Les commandes utilisées sont [`links`](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#links), [`a2enmod`](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#a2enmod), [`ls` et `cat`](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#ls-et-cat) ainsi que [`mkdir`](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#mkdir). (Vous pouvez retrouver les descriptions en cliquant sur chacun des termes.)
 
 ## Collecte des symptômes
+* Tout d'abord j'ai essayé de démarrer le serveur Apache après avoir démarré les serveurs DHCP, SOA et Résolveur avec succès. J'ai obtenus alors ceci comme réponse : 
+![Capture d’écran de 2023-12-31 03-28-58](https://github.com/Makker5000/Network-Admin/assets/115705028/fe255ff8-d254-4f55-9988-92cdb84d742c)
+
+* Après avoir résolu le problème ci dessus en activant les modules `mpm_prefork`, `authz_core` et `dir` j'ai démarré le serveur Apache à l'aide la commande `apache2ctl start`. J'ai ensuite eu le message suivant lorsque je faisais une requête web sans préciser la page html depuis le client : 
+![Capture d’écran de 2023-12-31 06-58-21](https://github.com/Makker5000/Network-Admin/assets/115705028/936d45b8-5fc0-48ab-bff2-c94aaa22fd74)
+* Je me suis donc aperçu qu'il manquait une directive importante dans le fichier de configuration du serveur qui était la commande `DirectoryIndex index.html` : 
+![Capture d’écran de 2023-12-31 06-59-48](https://github.com/Makker5000/Network-Admin/assets/115705028/dfe549ff-5434-42d0-8761-db9741c7f5a5)
+
+
+* Une fois avoir résolu le problème ci dessus j'obtenais un résultat qui n'était pas le bon car j'obtenais la page html sous forme de texte brut comme ci dessous : 
+![Capture d’écran de 2023-12-31 07-01-10](https://github.com/Makker5000/Network-Admin/assets/115705028/5216b788-67cc-475a-8fbf-a3bf38f76c41)
 
 ## Analyse et explication du problème
+- Le serveur Apache ne fournissait pas de page Web au début car celui-ci ne voulait pas démarrer à cause des modules `mpm_prefork`, `authz_core` et `dir` qui n'étaient pas activé. (> Voir [ici]() pour plus d'explication sur l'utilité de ces modules)
+- Il manquait également la directive de redirection pour retrouver la bonne page HTML à envoyer à la requête. Cette directive fait appelle au module `dir` qui permet d'aller chercher dans l'arborescence du serveur Apache.
+- Il manquait également l'activation du module `mime` du serveur Apache permettant ainsi au serveur de rattacher des métadonnées en fonction des extensions de fichier.
 
 ## Proposition de résolution
+1. Afin de résoudre le problème j'ai créer le répertoire pour les modules que j'ai activé qui s'appelle `mods-enabled` dans le chemin `/etc/apache2`: 
+```
+mkdir mods-enabled
+```
+Ensuite j'ai activé les modules `mpm_prefork`, `authz_core` et `dir` qui sont nécessaires au bon fonctionnement du serveur comme suit : 
+```
+a2enmod mpm_prefork
+a2enmod authz_core
+a2enmod dir
+```
+> Pour de plus amples explications à propos des modules activé allez voir [ici]()
+
+2. J'ai ensuite ajouté la directive suivante dans le fichier de configuration du serveur Apache : 
+```
+DirectoryIndex index.html
+```
+
+3. Ensuite j'ai terminé en activant le module `mime` du serveur Apache afin qu'il puisse fournir la page comme une page HTML et non comme du texte brut : 
+```
+a2enmod mime
+```
 
 ## Résultat attendus
+![Capture d’écran de 2023-12-31 04-09-58](https://github.com/Makker5000/Network-Admin/assets/115705028/8f3f8bd3-83a7-4f9a-8cbf-3c0705581b64)
+
 
 ## Conclusion
-
+Le serveur ne fournissait donc pas la page Web car celle-ci n'était pas référencée par défaut dans le fichier de configuration en plus du fait que les modules de base de Apache n'étaient pas activés.
