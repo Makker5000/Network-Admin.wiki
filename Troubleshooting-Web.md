@@ -19,7 +19,12 @@
 ### a2ensite
 - Machine/Lien : Serveur Apache
 - Commande : `a2ensite 000-default.conf` et `a2ensite default-ssl.conf`
-- Cette commande permet d'activer les configurations des virtualhost en créant des liens symboliques dans le répertoire 'sites-enabled'.
+- Cette commande permet d'activer les configurations des virtualhost en créant des liens symboliques dans le répertoire `sites-enabled`.
+
+### a2enmod
+- Machine/Lien : Serveur Apache
+- Commande : `a2enmod mpm_prefork` et `a2enmod authz_core` et `a2enmod dir`
+- Cette commande permet d'activer des modules de Apache en créant des liens symboliques dans le répertoire `mods-enabled`.
 
 ### mkdir
 - Machine/Lien : Serveur Apache
@@ -80,3 +85,19 @@ a2ensite default-ssl.conf
 
 ## Conclusion
 Le problème du serveur Apache non démarré a été résolu en activant les modules nécessaires, en modifiant le port d'écoute d'http et en activant les sites par défaut (en plus de vérifier la présence du fichier de log d'erreurs du virtualhost).
+
+# Situation 2
+## Rapport de Dépannage - Problème d'accès a la page Web
+## Outils / commandes
+Les commandes utilisées sont [`links`](), [`a2enmod`](), [`ls` et `cat`]() ainsi que [`mkdir`](). Vous pouvez retrouver les descriptions en cliquant sur chacun des termes.
+
+## Collecte des symptômes
+
+## Analyse et explication du problème
+
+## Proposition de résolution
+
+## Résultat attendus
+
+## Conclusion
+
