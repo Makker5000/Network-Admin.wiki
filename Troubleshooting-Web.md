@@ -49,21 +49,25 @@ que plusieurs modules nécessaire au fonctionnement du serveur Apache n'étaient
 
 ## Proposition de résolution
 1. J'ai donc résolu ce premier problème en créant le répertoire nécessaire aux modules activés qui est 'mods-enabled' dans le chemin '/etc/apache2'
-> mkdir mods-enabled
+```mkdir mods-enabled```
 Et puis j'ai activés les 3 modules nécessaires 
-> a2enmod mpm_prefork
-> a2enmod authz_core
-> a2enmod dir
+```
+a2enmod mpm_prefork
+a2enmod authz_core
+a2enmod dir
+```
 
 2. J'ai résolu le deuxième problème en changeant le port d'écoute dans le fichier de configuration d'apache en modifiant la commande 'Listen 8080' en 'Listen 80' et j'ai redémarré le serveur. Le port d'écoute 80 étant le port d'écoute par défaut d'http.
 
 3. J'ai ensuite terminé en créant le répertoire manquant 'sites-enabled' et en activant les configurations des virtualhost contenu dans 'sites-available'
-> mkdir sites-enabled
-> a2ensite 000-default.conf
-> a2ensite default-ssl.conf
+```
+mkdir sites-enabled
+a2ensite 000-default.conf
+a2ensite default-ssl.conf
+```
 
 4. Pour prévenir de futures erreur j'ai également créer le répertoire de log correspondant au virtualhost dans le chemin '/var/log/apache2' afin de faciliter le troubleshooting.
-> mkdir www
+```mkdir www```
 
 ## Résultat attendus
 ![Capture d’écran de 2023-12-31 04-09-58](https://github.com/Makker5000/Network-Admin/assets/115705028/2a35b025-802b-488d-b56b-b8f3c0bdf257)
