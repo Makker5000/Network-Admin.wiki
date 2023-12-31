@@ -78,7 +78,9 @@ a2ensite default-ssl.conf
 ```
 
 4. Pour prévenir de futures erreur j'ai également créer le répertoire de log correspondant au virtualhost dans le chemin `/var/log/apache2` afin de faciliter le troubleshooting.
-```mkdir www```
+```
+mkdir www
+```
 
 ## Résultat attendus
 ![Capture d’écran de 2023-12-31 04-09-58](https://github.com/Makker5000/Network-Admin/assets/115705028/2a35b025-802b-488d-b56b-b8f3c0bdf257)
@@ -89,7 +91,7 @@ Le problème du serveur Apache non démarré a été résolu en activant les mod
 # Situation 2
 ## Rapport de Dépannage - Problème d'accès a la page Web
 ## Outils / commandes
-Les commandes utilisées sont [`links`](), [`a2enmod`](), [`ls` et `cat`]() ainsi que [`mkdir`](). Vous pouvez retrouver les descriptions en cliquant sur chacun des termes.
+Les commandes utilisées sont [`links`](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#links), [`a2enmod`](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#a2enmod), [`ls` et `cat`](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#ls-et-cat) ainsi que [`mkdir`](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#mkdir). (Vous pouvez retrouver les descriptions en cliquant sur chacun des termes.)
 
 ## Collecte des symptômes
 
