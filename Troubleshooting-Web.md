@@ -109,7 +109,7 @@ Les commandes utilisées sont [`links`](https://github.com/Makker5000/Network-Ad
 ![Capture d’écran de 2023-12-31 07-01-10](https://github.com/Makker5000/Network-Admin/assets/115705028/5216b788-67cc-475a-8fbf-a3bf38f76c41)
 
 ## Analyse et explication du problème
-- Le serveur Apache ne fournissait pas de page Web au début car celui-ci ne voulait pas démarrer à cause des modules `mpm_prefork`, `authz_core` et `dir` qui n'étaient pas activé. (> Voir [ici]() pour plus d'explication sur l'utilité de ces modules)
+- Le serveur Apache ne fournissait pas de page Web au début car celui-ci ne voulait pas démarrer à cause des modules `mpm_prefork`, `authz_core` et `dir` qui n'étaient pas activé. (> Voir [ici](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#analyse-et-explication-du-probl%C3%A8me) pour plus d'explication sur l'utilité de ces modules)
 - Il manquait également la directive de redirection pour retrouver la bonne page HTML à envoyer à la requête. Cette directive fait appelle au module `dir` qui permet d'aller chercher dans l'arborescence du serveur Apache.
 - Il manquait également l'activation du module `mime` du serveur Apache permettant ainsi au serveur de rattacher des métadonnées en fonction des extensions de fichier.
 
@@ -124,7 +124,7 @@ a2enmod mpm_prefork
 a2enmod authz_core
 a2enmod dir
 ```
-> Pour de plus amples explications à propos des modules activé allez voir [ici]()
+> Pour de plus amples explications à propos des modules activé allez voir [ici](https://github.com/Makker5000/Network-Admin/wiki/Troubleshooting-Web#analyse-et-explication-du-probl%C3%A8me)
 
 2. J'ai ensuite ajouté la directive suivante dans le fichier de configuration du serveur Apache : 
 ```
